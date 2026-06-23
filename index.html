@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login Security Ops Panel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #000000;
+      --green: #00ff41;
+      --aqua: #0affef;
+      --magenta: #ff0066;
+      --border: rgba(0, 255, 65, 0.4);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: var(--bg);
+      color: var(--green);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+      min-height: 100vh;
+      display: flex;
+    }
+    .sidebar {
+      width: 260px;
+      border-right: 1px solid rgba(10, 255, 239, 0.4);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+    .sidebar-sub {
+      font-size: 10px;
+      color: rgba(10, 255, 239, 0.7);
+    }
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .nav a {
+      color: var(--green);
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .nav a:hover {
+      color: var(--aqua);
+    }
+    .status {
+      margin-top: auto;
+      font-size: 10px;
+      color: rgba(10, 255, 239, 0.6);
+    }
+    .main {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      border: 1px solid rgba(0, 255, 65, 0.3);
+      border-radius: 6px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      font-size: 11px;
+    }
+    .card-label {
+      color: rgba(10, 255, 239, 0.7);
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+    .card-value {
+      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .card-value.warn {
+      color: var(--magenta);
+    }
+    .terminal {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.8);
+      box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(0, 255, 65, 0.3);
+      color: var(--aqua);
+    }
+    .terminal-body {
+      padding: 8px 10px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .line {
+      margin-bottom: 2px;
+    }
+    .line.warn {
+      color: var(--magenta);
+    }
+    .line.info {
+      color: var(--aqua);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      font-size: 11px;
+    }
+    .tab {
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 255, 65, 0.3);
+      cursor: pointer;
+      color: var(--green);
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .tab.active {
+      border-color: var(--aqua);
+      color: var(--aqua);
+    }
+    .hint {
+      font-size: 10px;
+      color: rgba(10, 255, 239, 0.7);
+    }
+    .command-box {
+      border: 1px solid rgba(0, 255, 65, 0.3);
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 11px;
+      background: rgba(0, 0, 0, 0.7);
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .command-label {
+      color: rgba(10, 255, 239, 0.8);
+      font-size: 10px;
+      margin-bottom: 4px;
+    }
+    .command {
+      font-family: inherit;
+    }
+    @media (max-width: 720px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(10, 255, 239, 0.4);
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .status {
+        margin-top: 0;
+        margin-left: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-title">LOGIN OPS PANEL</div>
+      <div class="sidebar-sub">AUTHORIZED ACCESS ONLY</div>
+    </div>
+    <nav class="nav">
+      <a onclick="showSection('dashboard')">/dashboard</a>
+      <a onclick="showSection('scan')">/scan_login</a>
+      <a onclick="showSection('findings')">/findings</a>
+      <a onclick="showSection('logs')">/logs</a>
+    </nav>
+    <div class="status">STATUS: ONLINE</div>
+  </aside>
+
+  <main class="main">
+    <div id="dashboard" class="section">
+      <div class="section-title">/DASHBOARD</div>
+      <div class="grid" style="margin-top: 10px;">
+        <div class="card">
+          <div class="card-label">Security Score</div>
+          <div class="card-value warn">C</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Last Scan</div>
+          <div class="card-value">03:12:50</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Target Login</div>
+          <div class="card-value">active</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Findings</div>
+          <div class="card-value warn">2 warnings</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <div class="terminal">
+          <div class="terminal-header">
+            <span>system_status.log</span>
+            <span>root@panel:~</span>
+          </div>
+          <div class="terminal-body">
+            <div class="line">[ OK ] HTTPS Enforcement Active</div>
+            <div class="line">[ OK ] CSRF Token Detected</div>
+            <div class="line warn">[ !! ] Rate Limit Weak</div>
+            <div class="line">[ OK ] Session Cookies Secure</div>
+            <div class="line warn">[ !! ] Password Policy Low Strength</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="scan" class="section" style="display:none;">
+      <div class="section-title">/SCAN_LOGIN</div>
+      <p class="hint" style="margin-top:8px;">
+        Trigger an authorized login security scan. Only for systems you own or have explicit permission to test.
+      </p>
+
+      <div class="command-box" style="margin-top:10px;">
+        <div class="command-label">Command</div>
+        <div class="command">
+          /scan_login https://yourdomain.com/login
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <span>scan_login.log</span>
+          <span>root@panel:~</span>
+        </div>
+        <div class="terminal-body" id="scan-log">
+          <div class="line">&gt; scan_login https://yourdomain.com/login</div>
+          <div class="line">[ SCAN ] Checking HTTPS...</div>
+          <div class="line">[ SCAN ] Checking CSRF token...</div>
+          <div class="line warn">[ WARN ] Rate limit threshold too high</div>
+          <div class="line">[ DONE ] Scan complete</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="findings" class="section" style="display:none;">
+      <div class="section-title">/FINDINGS</div>
+      <div class="terminal" style="margin-top:10px;">
+        <div class="terminal-header">
+          <span>findings.log</span>
+          <span>root@panel:~</span>
+        </div>
+        <div class="terminal-body">
+          <div class="line warn">[ VULN ] Rate limiting is weak on /login</div>
+          <div class="line info">[ INFO ] Password policy allows common passwords</div>
+          <div class="line">[ PASS ] HTTPS enforced correctly</div>
+          <div class="line">[ PASS ] CSRF token validated</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="logs" class="section" style="display:none;">
+      <div class="section-title">/LOGS</div>
+      <div class="terminal" style="margin-top:10px;">
+        <div class="terminal-header">
+          <span>session.log</span>
+          <span>root@panel:~</span>
+        </div>
+        <div class="terminal-body" id="logs-body">
+          <div class="line"><span class="info">03:12:44</span> — Scan initiated</div>
+          <div class="line"><span class="info">03:12:45</span> — HTTPS check passed</div>
+          <div class="line"><span class="info">03:12:46</span> — CSRF token validated</div>
+          <div class="line warn"><span class="info">03:12:48</span> — Rate limit warning</div>
+          <div class="line"><span class="info">03:12:50</span> — Scan completed</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function showSection(id) {
+      const sections = ["dashboard", "scan", "findings", "logs"];
+      sections.forEach((s) => {
+        document.getElementById(s).style.display = s === id ? "block" : "none";
+      });
+    }
+  </script>
+</body>
+</html>
