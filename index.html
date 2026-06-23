@@ -12,97 +12,46 @@
       --magenta: #ff0066;
       --border: rgba(0, 255, 65, 0.4);
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
       background: var(--bg);
       color: var(--green);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-        "Liberation Mono", "Courier New", monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       min-height: 100vh;
       display: flex;
     }
     .sidebar {
       width: 260px;
-      border-right: 1px solid rgba(10, 255, 239, 0.4);
+      border-right: 1px solid rgba(10,255,239,0.4);
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
-    .sidebar-title {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-    }
-    .sidebar-sub {
-      font-size: 10px;
-      color: rgba(10, 255, 239, 0.7);
-    }
-    .nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
-    }
-    .nav a {
-      color: var(--green);
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .nav a:hover {
-      color: var(--aqua);
-    }
-    .status {
-      margin-top: auto;
-      font-size: 10px;
-      color: rgba(10, 255, 239, 0.6);
-    }
-    .main {
-      flex: 1;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-    }
+    .sidebar-title { font-size: 18px; font-weight: 700; letter-spacing: 0.18em; }
+    .sidebar-sub { font-size: 10px; color: rgba(10,255,239,0.7); }
+    .nav { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+    .nav a { color: var(--green); text-decoration: none; cursor: pointer; }
+    .nav a:hover { color: var(--aqua); }
+    .status { margin-top: auto; font-size: 10px; color: rgba(10,255,239,0.6); }
+    .main { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .section-title { font-size: 16px; font-weight: 700; letter-spacing: 0.18em; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 10px; }
     .card {
-      border: 1px solid rgba(0, 255, 65, 0.3);
+      border: 1px solid rgba(0,255,65,0.3);
       border-radius: 6px;
       padding: 10px;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0,0,0,0.7);
       font-size: 11px;
     }
-    .card-label {
-      color: rgba(10, 255, 239, 0.7);
-      font-size: 10px;
-      text-transform: uppercase;
-    }
-    .card-value {
-      margin-top: 4px;
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .card-value.warn {
-      color: var(--magenta);
-    }
+    .card-label { color: rgba(10,255,239,0.7); font-size: 10px; }
+    .card-value { margin-top: 4px; font-size: 18px; font-weight: 700; }
+    .card-value.warn { color: var(--magenta); }
     .terminal {
       border: 1px solid var(--border);
       border-radius: 6px;
-      background: rgba(0, 0, 0, 0.8);
-      box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+      background: rgba(0,0,0,0.8);
+      box-shadow: 0 0 20px rgba(0,255,65,0.2);
       font-size: 11px;
       display: flex;
       flex-direction: column;
@@ -112,104 +61,17 @@
       display: flex;
       justify-content: space-between;
       padding: 6px 10px;
-      border-bottom: 1px solid rgba(0, 255, 65, 0.3);
+      border-bottom: 1px solid rgba(0,255,65,0.3);
       color: var(--aqua);
     }
-    .terminal-body {
-      padding: 8px 10px;
-      max-height: 220px;
-      overflow-y: auto;
-    }
-    .line {
-      margin-bottom: 2px;
-    }
-    .line.warn {
-      color: var(--magenta);
-    }
-    .line.info {
-      color: var(--aqua);
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      font-size: 11px;
-    }
-    .tab {
-      padding: 4px 8px;
-      border-radius: 4px;
-      border: 1px solid rgba(0, 255, 65, 0.3);
-      cursor: pointer;
-      color: var(--green);
-      background: rgba(0, 0, 0, 0.7);
-    }
-    .tab.active {
-      border-color: var(--aqua);
-      color: var(--aqua);
-    }
-    .hint {
-      font-size: 10px;
-      color: rgba(10, 255, 239, 0.7);
-    }
-    .command-box {
-      border: 1px solid rgba(0, 255, 65, 0.3);
-      border-radius: 6px;
-      padding: 8px;
-      font-size: 11px;
-      background: rgba(0, 0, 0, 0.7);
-      color: var(--green);
-      margin-bottom: 8px;
-    }
-    .command-label {
-      color: rgba(10, 255, 239, 0.8);
-      font-size: 10px;
-      margin-bottom: 4px;
-    }
-    .command {
-      font-family: inherit;
-    }
-    @media (max-width: 720px) {
-      body {
-        flex-direction: column;
-      }
-      .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid rgba(10, 255, 239, 0.4);
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-      }
-      .nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-      .status {
-        margin-top: 0;
-        margin-left: auto;
-      }
-    }
-  </style>
-</head>
-<body>
-  <aside class="sidebar">
-    <div id="scan" class="section" style="display:none;">
-  <div class="section-title">/SCAN_LOGIN</div>
-  <p class="hint" style="margin-top:8px;">
-    Trigger an authorized login security scan. Only for systems you own or have explicit permission to test.
-  </p>
-
-  <!-- SCAN BUTTONS -->
-  <div style="display:flex; gap:10px; margin-top:12px;">
-    <button class="scan-btn" onclick="runScan('quick')">Quick Scan</button>
-    <button class="scan-btn" onclick="runScan('deep')">Deep Scan</button>
-    <button class="scan-btn" onclick="runScan('full')">Full Audit</button>
-  </div>
-
-  <style>
+    .terminal-body { padding: 8px 10px; max-height: 220px; overflow-y: auto; }
+    .line { margin-bottom: 2px; }
+    .line.warn { color: var(--magenta); }
+    .line.info { color: var(--aqua); }
     .scan-btn {
       padding: 6px 12px;
-      background: rgba(0, 255, 65, 0.1);
-      border: 1px solid rgba(0, 255, 65, 0.4);
+      background: rgba(0,255,65,0.1);
+      border: 1px solid rgba(0,255,65,0.4);
       color: var(--green);
       font-family: inherit;
       font-size: 11px;
@@ -217,89 +79,274 @@
       cursor: pointer;
     }
     .scan-btn:hover {
-      background: rgba(10, 255, 239, 0.2);
+      background: rgba(10,255,239,0.2);
       border-color: var(--aqua);
       color: var(--aqua);
     }
+    input {
+      outline: none;
+    }
+    @media (max-width: 720px) {
+      body { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(10,255,239,0.4);
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav { flex-direction: row; flex-wrap: wrap; }
+      .status { margin-top: 0; margin-left: auto; }
+    }
   </style>
+</head>
 
-  <div class="terminal" style="margin-top:16px;">
-    <div class="terminal-header">
-      <span>scan_login.log</span>
-      <span>root@panel:~</span>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-title">LOGIN OPS PANEL</div>
+      <div class="sidebar-sub">AUTHORIZED ACCESS ONLY</div>
     </div>
-    <div class="terminal-body" id="scan-log"></div>
-  </div>
-</div>
+    <nav class="nav">
+      <a onclick="showSection('dashboard')">/dashboard</a>
+      <a onclick="showSection('scan')">/scan_login</a>
+      <a onclick="showSection('findings')">/findings</a>
+      <a onclick="showSection('logs')">/logs</a>
+      <a onclick="showSection('web')">/web_analyzer</a>
+    </nav>
+    <div class="status">STATUS: ONLINE</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="section">
+      <div class="section-title">/DASHBOARD</div>
+
+      <div class="grid" style="margin-top: 10px;">
+        <div class="card"><div class="card-label">Security Score</div><div class="card-value warn">C</div></div>
+        <div class="card"><div class="card-label">Last Scan</div><div class="card-value">03:12:50</div></div>
+        <div class="card"><div class="card-label">Target Login</div><div class="card-value">active</div></div>
+        <div class="card"><div class="card-label">Findings</div><div class="card-value warn">2 warnings</div></div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <div class="terminal">
+          <div class="terminal-header"><span>system_status.log</span><span>root@panel:~</span></div>
+          <div class="terminal-body">
+            <div class="line">[ OK ] HTTPS Enforcement Active</div>
+            <div class="line">[ OK ] CSRF Token Detected</div>
+            <div class="line warn">[ !! ] Rate Limit Weak</div>
+            <div class="line">[ OK ] Session Cookies Secure</div>
+            <div class="line warn">[ !! ] Password Policy Low Strength</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCAN -->
+    <div id="scan" class="section" style="display:none;">
+      <div class="section-title">/SCAN_LOGIN</div>
+      <p class="hint" style="margin-top:8px; color:rgba(10,255,239,0.7); font-size:10px;">
+        Trigger an authorized login security scan. Only for systems you own or have explicit permission to test.
+      </p>
+
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button class="scan-btn" onclick="runScan('quick')">Quick Scan</button>
+        <button class="scan-btn" onclick="runScan('deep')">Deep Scan</button>
+        <button class="scan-btn" onclick="runScan('full')">Full Audit</button>
+      </div>
+
+      <div class="terminal" style="margin-top:16px;">
+        <div class="terminal-header"><span>scan_login.log</span><span>root@panel:~</span></div>
+        <div class="terminal-body" id="scan-log"></div>
+      </div>
+    </div>
+
+    <!-- FINDINGS -->
+    <div id="findings" class="section" style="display:none;">
+      <div class="section-title">/FINDINGS</div>
+      <div class="terminal" style="margin-top:10px;">
+        <div class="terminal-header"><span>findings.log</span><span>root@panel:~</span></div>
+        <div class="terminal-body">
+          <div class="line warn">[ VULN ] Rate limiting is weak on /login</div>
+          <div class="line info">[ INFO ] Password policy allows common passwords</div>
+          <div class="line">[ PASS ] HTTPS enforced correctly</div>
+          <div class="line">[ PASS ] CSRF token validated</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGS (AUTO) -->
+    <div id="logs" class="section" style="display:none;">
+      <div class="section-title">/LOGS</div>
+
+      <div class="terminal" style="margin-top:10px;">
+        <div class="terminal-header">
+          <span>session.log</span>
+          <span>root@panel:~</span>
+        </div>
+
+        <div class="terminal-body" id="auto-log"></div>
+      </div>
+    </div>
+
+    <!-- WEB ANALYZER -->
+    <div id="web" class="section" style="display:none;">
+      <div class="section-title">/WEB_ANALYZER</div>
+
+      <p class="hint" style="margin-top:8px; color:rgba(10,255,239,0.7); font-size:10px;">
+        Enter any website to run a simulated SQL vulnerability analysis. (Safe mode: No real attacks performed)
+      </p>
+
+      <div style="margin-top:12px;">
+        <input 
+          id="web-input" 
+          type="text" 
+          placeholder="https://example.com"
+          style="width:100%; padding:8px; background:black; border:1px solid rgba(0,255,65,0.4); color:var(--green); font-family:inherit; border-radius:4px;"
+        />
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        <button class="scan-btn" onclick="analyzeWeb()">Analyze</button>
+      </div>
+
+      <div class="terminal" style="margin-top:16px;">
+        <div class="terminal-header">
+          <span>web_analyzer.log</span>
+          <span>root@panel:~</span>
+        </div>
+        <div class="terminal-body" id="web-log"></div>
+      </div>
+    </div>
 
   </main>
 
   <script>
     function showSection(id) {
-      const sections = ["dashboard", "scan", "findings", "logs"];
+      const sections = ["dashboard", "scan", "findings", "logs", "web"];
       sections.forEach((s) => {
-        document.getElementById(s).style.display = s === id ? "block" : "none";
+        const el = document.getElementById(s);
+        if (el) el.style.display = s === id ? "block" : "none";
       });
     }
-  </script>
-</body>
-</html>
-<script>
-  function showSection(id) {
-    const sections = ["dashboard", "scan", "findings", "logs"];
-    sections.forEach((s) => {
-      document.getElementById(s).style.display = s === id ? "block" : "none";
-    });
-  }
 
-  function runScan(type) {
-    const log = document.getElementById("scan-log");
-    log.innerHTML = ""; // clear previous scan
+    function runScan(type) {
+      const log = document.getElementById("scan-log");
+      log.innerHTML = "";
 
-    const quick = [
-      "> quick scan initiated",
-      "[ SCAN ] Checking HTTPS...",
-      "[ SCAN ] Checking CSRF token...",
-      "[ DONE ] Quick scan complete"
+      const quick = [
+        "> quick scan initiated",
+        "[ SCAN ] Checking HTTPS...",
+        "[ SCAN ] Checking CSRF token...",
+        "[ DONE ] Quick scan complete"
+      ];
+
+      const deep = [
+        "> deep scan initiated",
+        "[ SCAN ] Checking HTTPS...",
+        "[ SCAN ] Checking CSRF token...",
+        "[ SCAN ] Checking rate limits...",
+        "[ SCAN ] Checking password policy...",
+        "[ WARN ] Weak rate limiting detected",
+        "[ DONE ] Deep scan complete"
+      ];
+
+      const full = [
+        "> full audit initiated",
+        "[ SCAN ] Checking HTTPS...",
+        "[ SCAN ] Checking CSRF token...",
+        "[ SCAN ] Checking rate limits...",
+        "[ SCAN ] Checking password policy...",
+        "[ SCAN ] Checking session security...",
+        "[ SCAN ] Checking headers...",
+        "[ WARN ] Missing security headers",
+        "[ DONE ] Full audit complete"
+      ];
+
+      const lines = type === "quick" ? quick : type === "deep" ? deep : full;
+
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i >= lines.length) return clearInterval(interval);
+        const div = document.createElement("div");
+        div.className = lines[i].includes("WARN") ? "line warn" : "line";
+        div.textContent = lines[i];
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+        i++;
+      }, 400);
+    }
+
+    // AUTO LOG GENERATOR
+    const autoLog = document.getElementById("auto-log");
+
+    const logMessages = [
+      "[ INFO ] Background monitor active",
+      "[ INFO ] Checking heartbeat...",
+      "[ OK ] Heartbeat stable",
+      "[ INFO ] Syncing with server...",
+      "[ OK ] Sync complete",
+      "[ WARN ] Minor latency detected",
+      "[ INFO ] Revalidating session...",
+      "[ OK ] Session valid",
+      "[ INFO ] Watching login endpoint...",
+      "[ INFO ] No anomalies detected",
+      "[ WARN ] Suspicious request rate spike",
+      "[ OK ] Rate normalized",
+      "[ INFO ] Background scan idle"
     ];
 
-    const deep = [
-      "> deep scan initiated",
-      "[ SCAN ] Checking HTTPS...",
-      "[ SCAN ] Checking CSRF token...",
-      "[ SCAN ] Checking rate limits...",
-      "[ SCAN ] Checking password policy...",
-      "[ WARN ] Weak rate limiting detected",
-      "[ DONE ] Deep scan complete"
-    ];
+    function addAutoLog() {
+      const line = document.createElement("div");
+      const now = new Date().toLocaleTimeString();
+      const msg = logMessages[Math.floor(Math.random() * logMessages.length)];
+      line.className = msg.includes("WARN") ? "line warn" : "line";
+      line.textContent = `${now} — ${msg}`;
+      autoLog.appendChild(line);
+      autoLog.scrollTop = autoLog.scrollHeight;
+    }
 
-    const full = [
-      "> full audit initiated",
-      "[ SCAN ] Checking HTTPS...",
-      "[ SCAN ] Checking CSRF token...",
-      "[ SCAN ] Checking rate limits...",
-      "[ SCAN ] Checking password policy...",
-      "[ SCAN ] Checking session security...",
-      "[ SCAN ] Checking headers...",
-      "[ WARN ] Missing security headers",
-      "[ DONE ] Full audit complete"
-    ];
+    setInterval(addAutoLog, 3000);
 
-    const lines = type === "quick" ? quick : type === "deep" ? deep : full;
+    function analyzeWeb() {
+      const url = document.getElementById("web-input").value.trim();
+      const log = document.getElementById("web-log");
+      log.innerHTML = "";
 
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i >= lines.length) {
-        clearInterval(interval);
+      if (!url) {
+        const div = document.createElement("div");
+        div.className = "line warn";
+        div.textContent = "[ ERROR ] No URL provided";
+        log.appendChild(div);
         return;
       }
-      const div = document.createElement("div");
-      div.className = lines[i].includes("WARN") ? "line warn" : "line";
-      div.textContent = lines[i];
-      log.appendChild(div);
-      log.scrollTop = log.scrollHeight;
-      i++;
-    }, 400);
-  }
-</script>
 
+      const steps = [
+        `> analyzing ${url}`,
+        "[ CHECK ] Testing connection...",
+        "[ CHECK ] Checking response headers...",
+        "[ CHECK ] Searching for SQL error patterns...",
+        "[ WARN ] Potential SQL error strings detected",
+        "[ INFO ] Checking URL parameters...",
+        "[ WARN ] Query-like parameters found",
+        "[ DONE ] Analysis complete"
+      ];
+
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i >= steps.length) return clearInterval(interval);
+        const div = document.createElement("div");
+        div.className = steps[i].includes("WARN") ? "line warn" : "line";
+        div.textContent = steps[i];
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+        i++;
+      }, 400);
+    }
+  </script>
+
+</body>
+</html>
