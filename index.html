@@ -192,118 +192,46 @@
 </head>
 <body>
   <aside class="sidebar">
-    <div>
-      <div class="sidebar-title">LOGIN OPS PANEL</div>
-      <div class="sidebar-sub">AUTHORIZED ACCESS ONLY</div>
-    </div>
-    <nav class="nav">
-      <a onclick="showSection('dashboard')">/dashboard</a>
-      <a onclick="showSection('scan')">/scan_login</a>
-      <a onclick="showSection('findings')">/findings</a>
-      <a onclick="showSection('logs')">/logs</a>
-    </nav>
-    <div class="status">STATUS: ONLINE</div>
-  </aside>
-
-  <main class="main">
-    <div id="dashboard" class="section">
-      <div class="section-title">/DASHBOARD</div>
-      <div class="grid" style="margin-top: 10px;">
-        <div class="card">
-          <div class="card-label">Security Score</div>
-          <div class="card-value warn">C</div>
-        </div>
-        <div class="card">
-          <div class="card-label">Last Scan</div>
-          <div class="card-value">03:12:50</div>
-        </div>
-        <div class="card">
-          <div class="card-label">Target Login</div>
-          <div class="card-value">active</div>
-        </div>
-        <div class="card">
-          <div class="card-label">Findings</div>
-          <div class="card-value warn">2 warnings</div>
-        </div>
-      </div>
-
-      <div style="margin-top: 16px;">
-        <div class="terminal">
-          <div class="terminal-header">
-            <span>system_status.log</span>
-            <span>root@panel:~</span>
-          </div>
-          <div class="terminal-body">
-            <div class="line">[ OK ] HTTPS Enforcement Active</div>
-            <div class="line">[ OK ] CSRF Token Detected</div>
-            <div class="line warn">[ !! ] Rate Limit Weak</div>
-            <div class="line">[ OK ] Session Cookies Secure</div>
-            <div class="line warn">[ !! ] Password Policy Low Strength</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div id="scan" class="section" style="display:none;">
-      <div class="section-title">/SCAN_LOGIN</div>
-      <p class="hint" style="margin-top:8px;">
-        Trigger an authorized login security scan. Only for systems you own or have explicit permission to test.
-      </p>
+  <div class="section-title">/SCAN_LOGIN</div>
+  <p class="hint" style="margin-top:8px;">
+    Trigger an authorized login security scan. Only for systems you own or have explicit permission to test.
+  </p>
 
-      <div class="command-box" style="margin-top:10px;">
-        <div class="command-label">Command</div>
-        <div class="command">
-          /scan_login https://yourdomain.com/login
-        </div>
-      </div>
+  <!-- SCAN BUTTONS -->
+  <div style="display:flex; gap:10px; margin-top:12px;">
+    <button class="scan-btn" onclick="runScan('quick')">Quick Scan</button>
+    <button class="scan-btn" onclick="runScan('deep')">Deep Scan</button>
+    <button class="scan-btn" onclick="runScan('full')">Full Audit</button>
+  </div>
 
-      <div class="terminal">
-        <div class="terminal-header">
-          <span>scan_login.log</span>
-          <span>root@panel:~</span>
-        </div>
-        <div class="terminal-body" id="scan-log">
-          <div class="line">&gt; scan_login https://yourdomain.com/login</div>
-          <div class="line">[ SCAN ] Checking HTTPS...</div>
-          <div class="line">[ SCAN ] Checking CSRF token...</div>
-          <div class="line warn">[ WARN ] Rate limit threshold too high</div>
-          <div class="line">[ DONE ] Scan complete</div>
-        </div>
-      </div>
+  <style>
+    .scan-btn {
+      padding: 6px 12px;
+      background: rgba(0, 255, 65, 0.1);
+      border: 1px solid rgba(0, 255, 65, 0.4);
+      color: var(--green);
+      font-family: inherit;
+      font-size: 11px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .scan-btn:hover {
+      background: rgba(10, 255, 239, 0.2);
+      border-color: var(--aqua);
+      color: var(--aqua);
+    }
+  </style>
+
+  <div class="terminal" style="margin-top:16px;">
+    <div class="terminal-header">
+      <span>scan_login.log</span>
+      <span>root@panel:~</span>
     </div>
+    <div class="terminal-body" id="scan-log"></div>
+  </div>
+</div>
 
-    <div id="findings" class="section" style="display:none;">
-      <div class="section-title">/FINDINGS</div>
-      <div class="terminal" style="margin-top:10px;">
-        <div class="terminal-header">
-          <span>findings.log</span>
-          <span>root@panel:~</span>
-        </div>
-        <div class="terminal-body">
-          <div class="line warn">[ VULN ] Rate limiting is weak on /login</div>
-          <div class="line info">[ INFO ] Password policy allows common passwords</div>
-          <div class="line">[ PASS ] HTTPS enforced correctly</div>
-          <div class="line">[ PASS ] CSRF token validated</div>
-        </div>
-      </div>
-    </div>
-
-    <div id="logs" class="section" style="display:none;">
-      <div class="section-title">/LOGS</div>
-      <div class="terminal" style="margin-top:10px;">
-        <div class="terminal-header">
-          <span>session.log</span>
-          <span>root@panel:~</span>
-        </div>
-        <div class="terminal-body" id="logs-body">
-          <div class="line"><span class="info">03:12:44</span> — Scan initiated</div>
-          <div class="line"><span class="info">03:12:45</span> — HTTPS check passed</div>
-          <div class="line"><span class="info">03:12:46</span> — CSRF token validated</div>
-          <div class="line warn"><span class="info">03:12:48</span> — Rate limit warning</div>
-          <div class="line"><span class="info">03:12:50</span> — Scan completed</div>
-        </div>
-      </div>
-    </div>
   </main>
 
   <script>
@@ -316,3 +244,62 @@
   </script>
 </body>
 </html>
+<script>
+  function showSection(id) {
+    const sections = ["dashboard", "scan", "findings", "logs"];
+    sections.forEach((s) => {
+      document.getElementById(s).style.display = s === id ? "block" : "none";
+    });
+  }
+
+  function runScan(type) {
+    const log = document.getElementById("scan-log");
+    log.innerHTML = ""; // clear previous scan
+
+    const quick = [
+      "> quick scan initiated",
+      "[ SCAN ] Checking HTTPS...",
+      "[ SCAN ] Checking CSRF token...",
+      "[ DONE ] Quick scan complete"
+    ];
+
+    const deep = [
+      "> deep scan initiated",
+      "[ SCAN ] Checking HTTPS...",
+      "[ SCAN ] Checking CSRF token...",
+      "[ SCAN ] Checking rate limits...",
+      "[ SCAN ] Checking password policy...",
+      "[ WARN ] Weak rate limiting detected",
+      "[ DONE ] Deep scan complete"
+    ];
+
+    const full = [
+      "> full audit initiated",
+      "[ SCAN ] Checking HTTPS...",
+      "[ SCAN ] Checking CSRF token...",
+      "[ SCAN ] Checking rate limits...",
+      "[ SCAN ] Checking password policy...",
+      "[ SCAN ] Checking session security...",
+      "[ SCAN ] Checking headers...",
+      "[ WARN ] Missing security headers",
+      "[ DONE ] Full audit complete"
+    ];
+
+    const lines = type === "quick" ? quick : type === "deep" ? deep : full;
+
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i >= lines.length) {
+        clearInterval(interval);
+        return;
+      }
+      const div = document.createElement("div");
+      div.className = lines[i].includes("WARN") ? "line warn" : "line";
+      div.textContent = lines[i];
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+      i++;
+    }, 400);
+  }
+</script>
+
